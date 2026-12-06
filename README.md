@@ -4,7 +4,7 @@
 
 I build test automation that runs in CI, finds real defects, and backs every claim with a CI run you can open.
 
-[LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE) · [Email](mailto:YOUR-EMAIL@example.com)
+[LinkedIn](https://www.linkedin.com/in/rohi-mahajan) · [Email](mailto:rohi.mahajan6@gmail.com)
 
 ---
 
