@@ -5,7 +5,14 @@
 
 I build test automation that runs in CI, finds real defects, and backs every claim with a CI run you can open.
 
-[LinkedIn](https://www.linkedin.com/in/rohi-mahajan) · [Email me](mailto:rohi.mahajan6@gmail.com)
+
+<p>
+<a href="https://www.linkedin.com/in/rohi-mahajan"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" width="170"></picture></a>
+<a href="mailto:rohi.mahajan6@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email me" width="170"></picture></a>
+<a href="https://github.com/rohi-mahajan6?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-all-dark.svg"><img src="assets/btn-all-light.svg" alt="All projects" width="170"></picture></a>
+</p>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/quote-dark.svg"><img src="assets/quote-light.svg" alt="A test that cannot fail proves nothing. So I break the app on purpose and check the tests notice." width="100%"></picture>
 
 ## Impact
 
@@ -19,13 +26,13 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 <table>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/rohi-mahajan6/tradeguard">TradeGuard</a></h3>
+<a href="https://github.com/rohi-mahajan6/tradeguard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-tradeguard-dark.svg"><img src="assets/card-tradeguard-light.svg" alt="TradeGuard" width="100%"></picture></a>
 <p>A simulated trading app and the test system around it. 258 tests from unit to load level, and a bug hunt that proves the suite catches all 7 planted defects.</p>
 <p><sub>TypeScript · PostgreSQL · WebSocket · Playwright · k6 · Docker</sub></p>
 <p><a href="https://github.com/rohi-mahajan6/tradeguard">Code</a> · <a href="https://github.com/rohi-mahajan6/tradeguard/actions/runs/45969518638">CI run</a></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/rohi-mahajan6/ecommerce-ui-api-automation">E-commerce full stack</a></h3>
+<a href="https://github.com/rohi-mahajan6/ecommerce-ui-api-automation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-ecommerce-dark.svg"><img src="assets/card-ecommerce-light.svg" alt="E-commerce full stack" width="100%"></picture></a>
 <p>125 tests across UI, REST, GraphQL, database and sockets. Found an open endpoint that returns every user with their password hash.</p>
 <p><sub>Playwright · TypeScript · PostgreSQL · Docker Compose</sub></p>
 <p><a href="https://github.com/rohi-mahajan6/ecommerce-ui-api-automation">Code</a> · <a href="https://github.com/rohi-mahajan6/ecommerce-ui-api-automation/actions/runs/47627086418">CI run</a></p>
@@ -33,13 +40,13 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/rohi-mahajan6/ebank-playwright-automation">e-Bank</a></h3>
+<a href="https://github.com/rohi-mahajan6/ebank-playwright-automation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-ebank-dark.svg"><img src="assets/card-ebank-light.svg" alt="e-Bank" width="100%"></picture></a>
 <p>128 tests on an open-source bank. Found 9 real defects, including a €0.00 payment that can be signed and a missing balance check.</p>
 <p><sub>Playwright · TypeScript · Page Object Model</sub></p>
 <p><a href="https://github.com/rohi-mahajan6/ebank-playwright-automation">Code</a> · <a href="https://github.com/rohi-mahajan6/ebank-playwright-automation/actions/runs/47626873828">CI run</a></p>
 </td>
 <td width="50%" valign="top">
-<h3><a href="https://github.com/rohi-mahajan6/mydemoapp-appium-android">Android app on Appium</a></h3>
+<a href="https://github.com/rohi-mahajan6/mydemoapp-appium-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-android-dark.svg"><img src="assets/card-android-light.svg" alt="Android app on Appium" width="100%"></picture></a>
 <p>Login, cart, checkout and Android 12 permission dialogs, run on a real emulator inside CI.</p>
 <p><sub>Java 17 · Appium 2 · TestNG · Allure</sub></p>
 <p><a href="https://github.com/rohi-mahajan6/mydemoapp-appium-android">Code</a> · <a href="https://rohi-mahajan6.github.io/mydemoapp-appium-android/">Live report</a> · <a href="https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45452401750">CI run</a></p>
@@ -60,6 +67,10 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 | **[job-search-agent](https://github.com/rohi-mahajan6/job-search-agent)** | Rule-driven job search agent using Claude Code to automate Naukri workflows, prescreen jobs with custom scoring, and generate tailored resumes. | Python, Claude Code, JS extractors, python-docx, reportlab | [Repo](https://github.com/rohi-mahajan6/job-search-agent) |
 
 </details>
+
+## What each project covers
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Grid of seven projects against UI, API, database, sockets, load, security and mobile testing" width="100%"></picture>
 
 ## Defects worth reading about
 
@@ -86,10 +97,15 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
-  <img src="assets/timeline-light.svg" alt="Nov 2019 to Apr 2022: Software Test Engineer, Codevizor Technologies. Apr 2022 to Jul 2026: Senior Quality Analyst, Market Pulse Securities. Aug 2026 to now: building public QA automation projects." width="100%">
+  <img src="assets/timeline-light.svg" alt="Nov 2019 to Apr 2022: Software Test Engineer, Codevizor Technologies. Apr 2022 to Jul 2026: Senior Quality Analyst, Market Pulse Securities." width="100%">
 </picture>
 
 ## Tech stack
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Tech stack by area; the full list is below" width="100%"></picture>
+
+<details>
+<summary><b>Full list</b></summary>
 
 - **UI and mobile:** Playwright · Selenium 4 · Appium (UiAutomator2)
 - **API and contracts:** REST Assured · Playwright API testing · JSON Schema / OpenAPI (AJV)
@@ -98,6 +114,8 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 - **Frameworks and reporting:** TestNG · Playwright Test · Allure
 - **Infrastructure and CI/CD:** Docker · GitHub Actions · GitHub Pages · Android emulator in CI
 - **AI/Automation:** Claude Code · Python (python-docx, reportlab)
+
+</details>
 
 ## How I work
 
@@ -112,7 +130,8 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 | ------- | ------------ | ------ |
 | [Abhijayshah/English-Tutor-AI](https://github.com/Abhijayshah/English-Tutor-AI) | Fixed the AI tutor not replying: replaced the retired `gpt-3.5-turbo` default with a configurable `AI_MODEL` setting, and added handling for empty model replies and clearer rate-limit logs. | [PR #1](https://github.com/Abhijayshah/English-Tutor-AI/pull/1) (open) |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rohi-mahajan6/rohi-mahajan6/output/github-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/rohi-mahajan6/rohi-mahajan6/output/github-snake.svg" alt="Snake eating my GitHub contribution graph" width="100%">
-</picture>
+## Check the evidence
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/evidence-dark.svg"><img src="assets/evidence-light.svg" alt="10 public projects, 8 linked CI runs and 5 live reports. Open any run." width="100%"></picture>
+
+**Live reports:** [SauceDemo](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) · [ParaBank](https://rohi-mahajan6.github.io/parabank-api-ui-java/) · [InvenTree](https://rohi-mahajan6.github.io/inventree-api-rbac-tests/) · [Android app](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) · [Uptime monitor](https://rohi-mahajan6.github.io/demo-sites-synthetic-monitor/)

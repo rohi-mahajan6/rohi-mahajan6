@@ -55,17 +55,127 @@ def impact(c):
 
 def timeline(c):
     rows = [("Nov 2019 – Apr 2022", "Software Test Engineer, Codevizor Technologies", "Manual and end-to-end testing of enterprise web apps, UAT", "mute"),
-            ("Apr 2022 – Jul 2026", "Senior Quality Analyst, Market Pulse Securities", "Moved Selenium to Playwright; Appium and Maestro on mobile", "up"),
-            ("Aug 2026 – now", "Building public QA automation projects", "Trading, banking and e-commerce suites that run in CI", "acc")]
-    b = [f'<path d="M48 48V272" stroke="{c["line"]}" stroke-width="3"/>']
+            ("Apr 2022 – Jul 2026", "Senior Quality Analyst, Market Pulse Securities", "Moved Selenium to Playwright; Appium and Maestro on mobile", "up")]
+    b = [f'<path d="M48 48V160" stroke="{c["line"]}" stroke-width="3"/>']
     for i, (d, r, s, col) in enumerate(rows):
         y = 48 + i * 112
         b += [f'<circle cx="48" cy="{y}" r="10" fill="{c[col]}" stroke="{c["bg"]}" stroke-width="4"/>',
               t(82, y + 7, d, 20, c[col], 600, MONO), t(82, y + 38, r, 25, c["text"], 600), t(82, y + 68, s, 22, c["mute"])]
-    return svg(368, "Career timeline. " + ". ".join(" ".join(r[:3]) for r in rows), "".join(b), c)
+    return svg(256, "Career timeline. " + ". ".join(" ".join(r[:3]) for r in rows), "".join(b), c)
 
 
-OUT.mkdir(exist_ok=True)
-for name, c in THEMES.items():
-    for fn in (hero, impact, timeline):
-        (OUT / f"{fn.__name__}-{name}.svg").write_text(fn(c), encoding="utf-8")
+def small(w, h, label, body, c):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(label)}">'
+            f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{c["bg"]}" stroke="{c["line"]}"/>{body}</svg>\n')
+
+
+def tick(x, y, col, r=6):
+    return f'<path d="M{x-r} {y}l{r*.75} {r*.8} {r*1.4} {-r*1.7}" fill="none" stroke="{col}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def card(c, title, note, art):
+    return small(400, 250, f"{title}: {note}", t(24, 44, title, 28, c["text"], 700) + t(24, 226, note, 21, c["mute"]) + art, c)
+
+
+def card_tradeguard(c):
+    b = ""
+    for i in range(7):  # one switch per planted defect, each one caught
+        x = 24 + i * 51
+        b += (f'<rect x="{x}" y="78" width="40" height="64" rx="20" fill="none" stroke="{c["down"]}" stroke-width="2.5"/>'
+              f'<circle cx="{x+20}" cy="98" r="13" fill="{c["down"]}"/>' + tick(x + 19, 166, c["up"], 9))
+    return card(c, "TradeGuard", "7 bugs switched on, 7 caught", b)
+
+
+def card_ecommerce(c):
+    b = f'<path d="M62 122H338" stroke="{c["up"]}" stroke-width="3"/>'
+    for i, n in enumerate(("Stripe", "API", "DB", "UI")):
+        x = 62 + i * 92
+        b += (f'<circle cx="{x}" cy="122" r="36" fill="{c["bg"]}" stroke="{c["up"]}" stroke-width="2.5"/>'
+              + t(x, 129, n, 20, c["text"], 600, anchor="middle"))
+    return card(c, "E-commerce full stack", "One order checked in 4 places", b)
+
+
+def card_ebank(c):
+    bad = {9, 22, 37, 45, 58, 76, 91, 103, 118}
+    b = "".join(f'<rect x="{26+(i%16)*22}" y="{66+(i//16)*16}" width="{16}" height="10" rx="2.5" fill="{c["down"] if i in bad else c["up"]}"'
+                f' opacity="{1 if i in bad else .55}"/>' for i in range(128))
+    return card(c, "e-Bank", "128 tests, 9 real defects", b)
+
+
+def card_android(c):
+    b = (f'<rect x="146" y="62" width="108" height="132" rx="14" fill="none" stroke="{c["mute"]}" stroke-width="3"/>'
+         f'<path d="M186 74H214" stroke="{c["mute"]}" stroke-width="4" stroke-linecap="round"/>'
+         f'<path d="M200 92c-13 0-21 9-21 20 0 14 21 32 21 32s21-18 21-32c0-11-8-20-21-20z" fill="{c["acc"]}"/><circle cx="200" cy="112" r="7" fill="{c["bg"]}"/>'
+         f'<rect x="162" y="154" width="76" height="28" rx="14" fill="{c["up"]}"/>' + t(200, 174, "Allow", 18, c["bg"], 700, anchor="middle"))
+    for x, n, a in ((128, "Login", "end"), (272, "Cart", "start")):
+        b += t(x, 110, n, 20, c["mute"], anchor=a)
+    for x, n, a in ((128, "Checkout", "end"), (272, "GPS", "start")):
+        b += t(x, 160, n, 20, c["mute"], anchor=a)
+    return card(c, "Android app on Appium", "Real emulator inside CI", b)
+
+
+def coverage(c):
+    cols = ["UI", "API", "Database", "Sockets", "Load", "Security", "Mobile"]
+    rows = [("TradeGuard", "1111110"), ("E-commerce", "1111010"), ("e-Bank", "1000010"), ("InvenTree", "0100110"),
+            ("ParaBank", "1100000"), ("Android app", "0000001"), ("SauceDemo", "1000000")]
+    x0, dx = 222, 93
+    b = [t(x0 + i * dx, 48, n, 19, c["mute"], 600, anchor="middle") for i, n in enumerate(cols)]
+    for r, (n, m) in enumerate(rows):
+        y = 92 + r * 44
+        b.append(f'<path d="M28 {y-24}H812" stroke="{c["line"]}"/>' + t(28, y + 5, n, 22, c["text"], 600))
+        for i, v in enumerate(m):
+            x = x0 + i * dx
+            b.append(f'<circle cx="{x}" cy="{y-2}" r="14" fill="{c["up"]}"/>' + tick(x - 1, y - 1, c["bg"], 6) if v == "1"
+                     else f'<circle cx="{x}" cy="{y-2}" r="3" fill="{c["line"]}"/>')
+    return svg(388, "Test coverage by project. " + ". ".join(n + ": " + ", ".join(q for q, v in zip(cols, m) if v == "1") for n, m in rows), "".join(b), c)
+
+
+def stack(c):
+    rows = [("UI and mobile", ["Playwright", "Selenium 4", "Appium"], "up"), ("API", ["REST Assured", "OpenAPI", "JSON Schema"], "acc"),
+            ("Performance", ["k6"], "down"), ("Languages", ["Java", "TypeScript", "JavaScript"], "up"),
+            ("Reporting", ["TestNG", "Allure"], "acc"), ("CI/CD", ["Docker", "GitHub Actions"], "down")]
+    b = []
+    for r, (n, items, col) in enumerate(rows):
+        y, x = 26 + r * 56, 218
+        b.append(t(28, y + 28, n, 22, c["mute"]))
+        for it in items:
+            w = len(it) * 12.5 + 36
+            b.append(f'<rect x="{x}" y="{y}" width="{w}" height="42" rx="21" fill="none" stroke="{c[col]}" stroke-width="2"/>'
+                     + t(x + w / 2, y + 28, it, 21, c["text"], 600, anchor="middle"))
+            x += w + 12
+    return svg(374, "Tech stack. " + ". ".join(n + ": " + ", ".join(i) for n, i, _ in rows), "".join(b), c)
+
+
+def quote(c):
+    b = (f'<rect x="28" y="30" width="6" height="92" rx="3" fill="{c["acc"]}"/>'
+         + t(58, 70, "A test that cannot fail proves nothing.", 33, c["text"], 600, "Georgia,'Times New Roman',serif")
+         + t(58, 110, "So I break the app on purpose and check the tests notice.", 22, c["mute"]))
+    return svg(152, "A test that cannot fail proves nothing. So I break the app on purpose and check the tests notice.", b, c)
+
+
+def evidence(c):
+    eyes = "".join(f'<circle cx="{x}" cy="112" r="21" fill="{c["text"]}"/><circle cx="{x}" cy="112" r="9" fill="{c["bg"]}"/>' for x in (96, 144))
+    b = (f'<path d="M62 76L70 44 100 64H140L170 44 178 76V150a58 58 0 0 1-116 0z" fill="{c["up"]}"/>'
+         f'<path d="M88 160a32 36 0 0 0 64 0z" fill="{c["bg"]}" opacity=".35"/>{eyes}'
+         f'<path d="M112 128h16l-8 14z" fill="{c["acc"]}"/><path d="M40 212H200" stroke="{c["mute"]}" stroke-width="6" stroke-linecap="round"/>'
+         f'<path d="M100 204v12M108 204v12M132 204v12M140 204v12" stroke="{c["acc"]}" stroke-width="5" stroke-linecap="round"/>')
+    for i, (n, l, col) in enumerate((("10", "public projects", "acc"), ("8", "linked CI runs", "up"), ("5", "live reports", "text"))):
+        b += t(250 + i * 190, 92, n, 50, c[col], 700) + t(250 + i * 190, 126, l, 21, c["mute"])
+    b += f'<path d="M250 156H812" stroke="{c["line"]}"/>' + t(250, 200, "Don't take my word for it. Open any run.", 25, c["text"], 600)
+    return svg(258, "10 public projects, 8 linked CI runs, 5 live reports. Don't take my word for it. Open any run.", b, c)
+
+
+def button(label, col):
+    def draw(c):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 44" width="170" height="44" role="img" aria-label="{label}">'
+                f'<rect x="1" y="1" width="168" height="42" rx="21" fill="{c[col]}"/>' + t(85, 29, label, 20, c["bg"], 700, anchor="middle") + '</svg>\n')
+    return draw
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    for name, c in THEMES.items():
+        for fn in (hero, impact, timeline, coverage, stack, quote, evidence, card_tradeguard, card_ecommerce, card_ebank, card_android):
+            (OUT / f"{fn.__name__.replace('_', '-')}-{name}.svg").write_text(fn(c), encoding="utf-8")
+        for label, col in (("LinkedIn", "up"), ("Email me", "acc"), ("All projects", "mute")):
+            (OUT / f"btn-{label.split()[0].lower()}-{name}.svg").write_text(button(label, col)(c), encoding="utf-8")
