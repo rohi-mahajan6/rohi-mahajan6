@@ -1,4 +1,5 @@
 """Draws the profile SVGs in assets/ (dark and light). Run: python tools/build_assets.py"""
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -24,7 +25,7 @@ def svg(h, label, body, c, css=""):
 def hero(c):
     b = [t(40, 74, "Rohit Mahajan", 50, c["text"], 700),
          t(40, 114, "Senior QA Automation Engineer / SDET", 27, c["text"], 500),
-         t(40, 150, "FinTech and trading platforms · web, mobile, API", 23, c["mute"])]
+         t(40, 150, "AI testing, LLM evals and FinTech · web, mobile, API", 23, c["mute"])]
     # decorative candles: (open, close, low, high), larger = higher price
     k = [(20,34,14,40),(34,28,22,42),(28,46,24,52),(46,58,40,62),(58,52,46,66),(52,70,48,76),(70,82,64,88),(82,40,30,86),
          (40,56,36,62),(56,72,50,78),(72,66,60,80),(66,86,62,92),(86,98,80,104),(98,92,86,108),(92,112,88,118),(112,124,106,130)]
@@ -114,26 +115,72 @@ def card_android(c):
     return card(c, "Android app on Appium", "Real emulator inside CI", b)
 
 
+def card_rag(c):
+    b = (f'<rect x="24" y="66" width="206" height="44" rx="14" fill="none" stroke="{c["mute"]}" stroke-width="2.5"/>'
+         + t(40, 95, "Can I cancel a card?", 18, c["mute"])
+         + f'<rect x="170" y="122" width="206" height="44" rx="14" fill="{c["up"]}"/>' + tick(196, 144, c["bg"], 8)
+         + t(214, 151, "grounded answer", 18, c["bg"], 700))
+    for i in range(3):
+        b += f'<rect x="{24+i*44}" y="178" width="34" height="12" rx="3" fill="{c["down"]}"/>'
+    b += t(160, 190, "3 regressions → CI red", 17, c["down"], 600)
+    return card(c, "RAG eval harness", "Real model: 31 of 31 questions pass", b)
+
+
+def card_healer(c):
+    b = (f'<rect x="24" y="66" width="352" height="124" rx="10" fill="none" stroke="{c["line"]}" stroke-width="2"/>'
+         + t(40, 100, "click('#old-btn')", 20, c["down"], 600, MONO)
+         + f'<path d="M40 93H232" stroke="{c["down"]}" stroke-width="2.5"/>'
+         + t(40, 136, "getByRole('button')", 20, c["up"], 600, MONO) + tick(312, 130, c["up"], 9)
+         + t(40, 174, "assertions untouched", 17, c["mute"], 400, MONO))
+    return card(c, "AI QA assistant", "Heals broken locators in CI", b)
+
+
+def card_flaky(c):
+    runs = "11011101101"
+    b = "".join(f'<circle cx="{40+i*32}" cy="88" r="11" fill="{c["up"] if v == "1" else c["down"]}"/>' for i, v in enumerate(runs))
+    x = 24
+    for tag, col in (("bug", "down"), ("env", "acc"), ("locator", "up"), ("data", "mute")):
+        w = len(tag) * 11 + 30
+        b += (f'<rect x="{x}" y="128" width="{w}" height="38" rx="19" fill="none" stroke="{c[col]}" stroke-width="2"/>'
+              + t(x + w / 2, 153, tag, 18, c["text"], 600, anchor="middle"))
+        x += w + 10
+    return card(c, "CI flake triage", "405 CI results sorted by local LLM", b)
+
+
+def card_pact(c):
+    b = ""
+    for x, n in ((24, "checkout"), (256, "payments")):
+        b += (f'<rect x="{x}" y="78" width="120" height="64" rx="10" fill="none" stroke="{c["up"]}" stroke-width="2.5"/>'
+              + t(x + 60, 116, n, 18, c["text"], 600, anchor="middle"))
+    b += (f'<rect x="168" y="70" width="64" height="80" rx="6" fill="{c["acc"]}"/>'
+          + "".join(f'<path d="M180 {y}H220" stroke="{c["bg"]}" stroke-width="4" stroke-linecap="round"/>' for y in (90, 104, 118))
+          + f'<path d="M144 172H256" stroke="{c["down"]}" stroke-width="3" stroke-dasharray="6 5"/>'
+          + f'<path d="M190 162l20 20M210 162l-20 20" stroke="{c["down"]}" stroke-width="5" stroke-linecap="round"/>')
+    return card(c, "Payments contract tests", "2 breaking API changes blocked", b)
+
+
 def coverage(c):
-    cols = ["UI", "API", "Database", "Sockets", "Load", "Security", "Mobile"]
-    rows = [("TradeGuard", "1111110"), ("E-commerce", "1111010"), ("e-Bank", "1000010"), ("InvenTree", "0100110"),
-            ("ParaBank", "1100000"), ("Android app", "0000001"), ("SauceDemo", "1000000")]
-    x0, dx = 222, 93
-    b = [t(x0 + i * dx, 48, n, 19, c["mute"], 600, anchor="middle") for i, n in enumerate(cols)]
+    cols = ["UI", "API", "DB", "Contract", "Load", "Security", "Mobile", "AI / LLM"]
+    rows = [("RAG eval harness", "01000001"), ("AI QA assistant", "10000001"), ("CI flake triage", "00000001"),
+            ("Payments Pact", "01110000"), ("TradeGuard", "11101100"), ("E-commerce", "11100100"), ("e-Bank", "10000100"),
+            ("InvenTree", "01011100"), ("ParaBank", "11000000"), ("Android app", "00000010"), ("SauceDemo", "10000000")]
+    x0, dx = 254, 77
+    b = [t(x0 + i * dx, 48, n, 17, c["acc" if n.startswith("AI") else "mute"], 600, anchor="middle") for i, n in enumerate(cols)]
     for r, (n, m) in enumerate(rows):
-        y = 92 + r * 44
-        b.append(f'<path d="M28 {y-24}H812" stroke="{c["line"]}"/>' + t(28, y + 5, n, 22, c["text"], 600))
+        y = 92 + r * 42
+        b.append(f'<path d="M28 {y-23}H812" stroke="{c["line"]}"/>' + t(28, y + 5, n, 20, c["text"], 600))
         for i, v in enumerate(m):
             x = x0 + i * dx
-            b.append(f'<circle cx="{x}" cy="{y-2}" r="14" fill="{c["up"]}"/>' + tick(x - 1, y - 1, c["bg"], 6) if v == "1"
+            col = c["acc"] if i == 7 else c["up"]
+            b.append(f'<circle cx="{x}" cy="{y-2}" r="13" fill="{col}"/>' + tick(x - 1, y - 1, c["bg"], 5.5) if v == "1"
                      else f'<circle cx="{x}" cy="{y-2}" r="3" fill="{c["line"]}"/>')
-    return svg(388, "Test coverage by project. " + ". ".join(n + ": " + ", ".join(q for q, v in zip(cols, m) if v == "1") for n, m in rows), "".join(b), c)
+    return svg(92 + len(rows) * 42, "Test coverage by project. " + ". ".join(n + ": " + ", ".join(q for q, v in zip(cols, m) if v == "1") for n, m in rows), "".join(b), c)
 
 
 def stack(c):
-    rows = [("UI and mobile", ["Playwright", "Selenium 4", "Appium"], "up"), ("API", ["REST Assured", "OpenAPI", "JSON Schema"], "acc"),
-            ("Performance", ["k6"], "down"), ("Languages", ["Java", "TypeScript", "JavaScript"], "up"),
-            ("Reporting", ["TestNG", "Allure"], "acc"), ("CI/CD", ["Docker", "GitHub Actions"], "down")]
+    rows = [("AI testing", ["LLM evals", "Ollama", "ChromaDB"], "acc"), ("UI and mobile", ["Playwright", "Selenium 4", "Appium"], "up"),
+            ("API", ["REST Assured", "Pact", "OpenAPI"], "acc"), ("Performance", ["k6"], "down"),
+            ("Languages", ["Java", "TypeScript", "Python"], "up"), ("CI/CD", ["Docker", "Testcontainers", "Actions"], "down")]
     b = []
     for r, (n, items, col) in enumerate(rows):
         y, x = 26 + r * 56, 218
@@ -153,16 +200,25 @@ def quote(c):
     return svg(152, "A test that cannot fail proves nothing. So I break the app on purpose and check the tests notice.", b, c)
 
 
+def counts():
+    r = (OUT.parent / "README.md").read_text(encoding="utf-8")
+    repos = set(re.findall(r"github\.com/rohi-mahajan6/([\w.-]+)", r)) - {"rohi-mahajan6"}
+    runs = set(re.findall(r"actions/runs/(\d+)", r))
+    reports = set(re.findall(r"rohi-mahajan6\.github\.io/([\w.-]+)", r))
+    return str(len(repos)), str(len(runs)), str(len(reports))
+
+
 def evidence(c):
     eyes = "".join(f'<circle cx="{x}" cy="112" r="21" fill="{c["text"]}"/><circle cx="{x}" cy="112" r="9" fill="{c["bg"]}"/>' for x in (96, 144))
     b = (f'<path d="M62 76L70 44 100 64H140L170 44 178 76V150a58 58 0 0 1-116 0z" fill="{c["up"]}"/>'
          f'<path d="M88 160a32 36 0 0 0 64 0z" fill="{c["bg"]}" opacity=".35"/>{eyes}'
          f'<path d="M112 128h16l-8 14z" fill="{c["acc"]}"/><path d="M40 212H200" stroke="{c["mute"]}" stroke-width="6" stroke-linecap="round"/>'
          f'<path d="M100 204v12M108 204v12M132 204v12M140 204v12" stroke="{c["acc"]}" stroke-width="5" stroke-linecap="round"/>')
-    for i, (n, l, col) in enumerate((("10", "public projects", "acc"), ("8", "linked CI runs", "up"), ("5", "live reports", "text"))):
+    p, r, l5 = counts()
+    for i, (n, l, col) in enumerate(((p, "public projects", "acc"), (r, "linked CI runs", "up"), (l5, "live reports", "text"))):
         b += t(250 + i * 190, 92, n, 50, c[col], 700) + t(250 + i * 190, 126, l, 21, c["mute"])
     b += f'<path d="M250 156H812" stroke="{c["line"]}"/>' + t(250, 200, "Don't take my word for it. Open any run.", 25, c["text"], 600)
-    return svg(258, "10 public projects, 8 linked CI runs, 5 live reports. Don't take my word for it. Open any run.", b, c)
+    return svg(258, f"{p} public projects, {r} linked CI runs, {l5} live reports. Don't take my word for it. Open any run.", b, c)
 
 
 def button(label, col):
@@ -175,7 +231,7 @@ def button(label, col):
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for name, c in THEMES.items():
-        for fn in (hero, impact, timeline, coverage, stack, quote, evidence, card_tradeguard, card_ecommerce, card_ebank, card_android):
+        for fn in (hero, impact, timeline, coverage, stack, quote, evidence, card_rag, card_healer, card_flaky, card_pact, card_tradeguard, card_ecommerce, card_ebank, card_android):
             (OUT / f"{fn.__name__.replace('_', '-')}-{name}.svg").write_text(fn(c), encoding="utf-8")
         for label, col in (("LinkedIn", "up"), ("Email me", "acc"), ("All projects", "mute")):
             (OUT / f"btn-{label.split()[0].lower()}-{name}.svg").write_text(button(label, col)(c), encoding="utf-8")

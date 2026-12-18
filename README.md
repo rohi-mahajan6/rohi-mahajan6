@@ -23,7 +23,37 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 
 ## Featured projects
 
+AI testing first, then FinTech. Every card links to the code and a CI run.
+
 <table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/rohi-mahajan6/llm-rag-eval-harness"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rag-dark.svg"><img src="assets/card-rag-light.svg" alt="RAG eval harness" width="100%"></picture></a>
+<p>A RAG chatbot over a bank FAQ, with an eval suite that fails the build when answer quality drops. CI caught all 3 planted regressions.</p>
+<p><sub>Python 3.12 · FastAPI · Ollama · ChromaDB</sub></p>
+<p><a href="https://github.com/rohi-mahajan6/llm-rag-eval-harness">Code</a> · <a href="https://rohi-mahajan6.github.io/llm-rag-eval-harness/">Score page</a> · <a href="https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50302425570">CI run</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/rohi-mahajan6/ai-qa-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-healer-dark.svg"><img src="assets/card-healer-light.svg" alt="AI QA assistant" width="100%"></picture></a>
+<p>A CLI that writes Playwright specs from plain English and heals broken locators in CI. It never touches assertions, and rolls the file back if healing fails.</p>
+<p><sub>Node.js · Playwright · any OpenAI-compatible LLM</sub></p>
+<p><a href="https://github.com/rohi-mahajan6/ai-qa-assistant">Code</a> · <a href="https://github.com/rohi-mahajan6/ai-qa-assistant/actions/runs/45821843475">CI run</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/rohi-mahajan6/ci-flake-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-flaky-dark.svg"><img src="assets/card-flaky-light.svg" alt="CI flake triage" width="100%"></picture></a>
+<p>Pulls test results from my own CI runs, scores flaky tests, and sorts failures into bug, environment, locator or data with a local LLM. Category right 5 of 5.</p>
+<p><sub>Python 3.12 · SQLite · Ollama · GitHub Pages</sub></p>
+<p><a href="https://github.com/rohi-mahajan6/ci-flake-triage">Code</a> · <a href="https://rohi-mahajan6.github.io/ci-flake-triage/">Live dashboard</a> · <a href="https://github.com/rohi-mahajan6/ci-flake-triage/actions/runs/50285048026">CI run</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/rohi-mahajan6/payments-contract-tests-pact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pact-dark.svg"><img src="assets/card-pact-light.svg" alt="Payments contract tests" width="100%"></picture></a>
+<p>Consumer-driven contract tests between two Spring Boot services. 2 planted breaking API changes were blocked, and 2 safe changes went through.</p>
+<p><sub>Java 17 · Spring Boot 3 · Pact JVM · Testcontainers</sub></p>
+<p><a href="https://github.com/rohi-mahajan6/payments-contract-tests-pact">Code</a> · <a href="https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50258293907">CI run</a></p>
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/rohi-mahajan6/tradeguard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-tradeguard-dark.svg"><img src="assets/card-tradeguard-light.svg" alt="TradeGuard" width="100%"></picture></a>
@@ -38,54 +68,36 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 <p><a href="https://github.com/rohi-mahajan6/ecommerce-ui-api-automation">Code</a> · <a href="https://github.com/rohi-mahajan6/ecommerce-ui-api-automation/actions/runs/47627086418">CI run</a></p>
 </td>
 </tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/rohi-mahajan6/ebank-playwright-automation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-ebank-dark.svg"><img src="assets/card-ebank-light.svg" alt="e-Bank" width="100%"></picture></a>
-<p>128 tests on an open-source bank. Found 9 real defects, including a €0.00 payment that can be signed and a missing balance check.</p>
-<p><sub>Playwright · TypeScript · Page Object Model</sub></p>
-<p><a href="https://github.com/rohi-mahajan6/ebank-playwright-automation">Code</a> · <a href="https://github.com/rohi-mahajan6/ebank-playwright-automation/actions/runs/47626873828">CI run</a></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/rohi-mahajan6/mydemoapp-appium-android"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-android-dark.svg"><img src="assets/card-android-light.svg" alt="Android app on Appium" width="100%"></picture></a>
-<p>Login, cart, checkout and Android 12 permission dialogs, run on a real emulator inside CI.</p>
-<p><sub>Java 17 · Appium 2 · TestNG · Allure</sub></p>
-<p><a href="https://github.com/rohi-mahajan6/mydemoapp-appium-android">Code</a> · <a href="https://rohi-mahajan6.github.io/mydemoapp-appium-android/">Live report</a> · <a href="https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45452401750">CI run</a></p>
-</td>
-</tr>
 </table>
 
 <details>
-<summary><b>More projects</b>: contract tests, flaky-test triage, LLM evals, banking API, access control, monitoring, AI test healing</summary>
+<summary><b>More projects</b>: banking, Android, access control, monitoring, job search agent</summary>
 
 | Project | What it proves | Stack | Evidence |
 | ------- | -------------- | ----- | -------- |
-| **[payments-contract-tests-pact](https://github.com/rohi-mahajan6/payments-contract-tests-pact)** | Two Spring Boot services with consumer-driven contract tests that block a breaking API change before deploy. Branches with planted changes show what CI blocks and what it lets through. | Java 17, Spring Boot 3, JUnit 5, Pact JVM, RestAssured, Testcontainers Postgres, GitHub Actions | [CI run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50258293907) |
-| **[ci-flake-triage](https://github.com/rohi-mahajan6/ci-flake-triage)** | Pulls test results from my own CI runs, scores flaky tests, and sorts failures into product bug, environment, locator or data with a local LLM (qwen2.5:3b). | Python 3.12, httpx, SQLite, Ollama, GitHub Actions, GitHub Pages | [Live dashboard](https://rohi-mahajan6.github.io/ci-flake-triage/) · [CI run](https://github.com/rohi-mahajan6/ci-flake-triage/actions/runs/50285048026) |
-| **[llm-rag-eval-harness](https://github.com/rohi-mahajan6/llm-rag-eval-harness)** | RAG chatbot over a bank FAQ, with an eval suite that fails the build when answer quality drops. | Python 3.12, FastAPI, Ollama, ChromaDB, GitHub Actions, GitHub Pages | [Score page](https://rohi-mahajan6.github.io/llm-rag-eval-harness/) · [CI run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50302425570) |
+| **[ebank-playwright-automation](https://github.com/rohi-mahajan6/ebank-playwright-automation)** | 128 tests on an open-source bank. Found 9 real defects, including a €0.00 payment that can be signed and a missing balance check. | Playwright, TypeScript, Page Object Model | [CI run](https://github.com/rohi-mahajan6/ebank-playwright-automation/actions/runs/47626873828) |
+| **[mydemoapp-appium-android](https://github.com/rohi-mahajan6/mydemoapp-appium-android)** | Login, cart, checkout and Android 12 permission dialogs, run on a real emulator inside CI. | Java 17, Appium 2, TestNG, Allure | [Live report](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) · [CI run](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45452401750) |
 | **[saucedemo-playwright-ts](https://github.com/rohi-mahajan6/saucedemo-playwright-ts)** | E2E checkout testing across 6 user personas and 3 browsers (Chromium, Firefox, WebKit). The demo's seeded defects are tracked as expected failures, so the defect list can't go out of date unnoticed. | Playwright, TypeScript, GitHub Actions | [Live report](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) |
 | **[parabank-api-ui-java](https://github.com/rohi-mahajan6/parabank-api-ui-java)** | Banking money movements checked to the cent, with the UI and the REST API cross-checked. Read-only checks on the public site; write tests only against a Docker container, enforced in code. | Java 17, Selenium 4, REST Assured, TestNG, Allure, Docker | [Live Allure report](https://rohi-mahajan6.github.io/parabank-api-ui-java/) · [CI run](https://github.com/rohi-mahajan6/parabank-api-ui-java/actions/runs/45376749272) |
 | **[demo-sites-synthetic-monitor](https://github.com/rohi-mahajan6/demo-sites-synthetic-monitor)** | Scheduled synthetic monitoring of 3 public demo sites. Results are stored on a data branch, with alerts and an uptime dashboard. | Node.js, Playwright, GitHub Actions (cron), Chart.js | [Live dashboard](https://rohi-mahajan6.github.io/demo-sites-synthetic-monitor/) · [CI run](https://github.com/rohi-mahajan6/demo-sites-synthetic-monitor/actions/runs/45400063311) |
 | **[inventree-api-rbac-tests](https://github.com/rohi-mahajan6/inventree-api-rbac-tests)** | A 192-row role-based access matrix for an inventory API, contract tests against the vendor's own OpenAPI schemas, and a k6 load test. Read-only checks on the public demo; real writes and load only on Docker. | JavaScript, Playwright API, AJV, k6, Docker | [Live matrix report](https://rohi-mahajan6.github.io/inventree-api-rbac-tests/) · [CI run](https://github.com/rohi-mahajan6/inventree-api-rbac-tests/actions/runs/45427115534) |
-| **[ai-qa-assistant](https://github.com/rohi-mahajan6/ai-qa-assistant)** | CLI that turns plain-English scenarios into Playwright specs and heals broken locators from the page at the moment of failure. Built for CI: exit codes, no IDE, never touches assertions, and rolls the file back if healing fails. | Node.js, Playwright, GitHub Actions, any OpenAI-compatible LLM (OpenRouter) | [Repo](https://github.com/rohi-mahajan6/ai-qa-assistant) · [CI run](https://github.com/rohi-mahajan6/ai-qa-assistant/actions/runs/45821843475) |
 | **[job-search-agent](https://github.com/rohi-mahajan6/job-search-agent)** | Rule-driven job search agent using Claude Code to automate Naukri workflows, prescreen jobs with custom scoring, and generate tailored resumes. | Python, Claude Code, JS extractors, python-docx, reportlab | [Repo](https://github.com/rohi-mahajan6/job-search-agent) |
 
 </details>
 
-## What each project covers
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Grid of seven projects against UI, API, database, sockets, load, security and mobile testing" width="100%"></picture>
-
-The grid covers the seven projects above it. The contract-test, flaky-test and LLM eval projects are in More projects and below.
-
 ## AI in QA
 
-The newer projects get the same check as TradeGuard: plant a defect, then confirm CI stops it.
+My AI and contract projects get the same check as TradeGuard: plant a defect, then confirm CI stops it.
 
 - **[llm-rag-eval-harness](https://github.com/rohi-mahajan6/llm-rag-eval-harness).** 3 planted regressions (10-word chunks, the refusal rule removed from the prompt, retrieval skipping the closest chunk), and CI failed on all 3 ([run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301022440), [run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301043625), [run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301064129)). The real model, qwen2.5:3b on Ollama, answers 31 of 31 golden questions in a local run. CI gates code changes on a deterministic offline backend that passes 26 of 31, so it needs no model download.
 - **[ci-flake-triage](https://github.com/rohi-mahajan6/ci-flake-triage).** Fetched 9 CI runs and 405 test results from my own repos. A local LLM sorted 5 failures: category right 5 of 5, and 4 of 5 reasons quote the real failure message. The fifth reason was copied from the prompt, so the code stores it as unverified.
 - **[payments-contract-tests-pact](https://github.com/rohi-mahajan6/payments-contract-tests-pact).** 2 planted breaking API changes (a renamed `amount` field, a removed status value) were blocked by CI ([run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260154664), [run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260185448)). 2 safe changes passed ([run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260210410), [run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260230409)).
 
 Across these 3 projects: 239 tests (45 + 102 + 92) and 5 of 5 planted defects caught (3 RAG regressions, 2 breaking API changes). They are counted separately from the Impact numbers, where 511 tests is TradeGuard, e-Bank and E-commerce, and 7 of 7 planted bugs is TradeGuard.
+
+## What each project covers
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Grid of eleven projects against UI, API, database, contract, load, security, mobile and AI/LLM testing" width="100%"></picture>
 
 ## Defects worth reading about
 
@@ -117,7 +129,7 @@ Across these 3 projects: 239 tests (45 + 102 + 92) and 5 of 5 planted defects ca
 
 ## Tech stack
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Tech stack by area; the full list is below" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Tech stack by area, AI testing first; the full list is below" width="100%"></picture>
 
 <details>
 <summary><b>Full list</b></summary>
