@@ -55,10 +55,13 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 </table>
 
 <details>
-<summary><b>More projects</b>: banking API, access control, monitoring, AI test healing</summary>
+<summary><b>More projects</b>: contract tests, flaky-test triage, LLM evals, banking API, access control, monitoring, AI test healing</summary>
 
 | Project | What it proves | Stack | Evidence |
 | ------- | -------------- | ----- | -------- |
+| **[payments-contract-tests-pact](https://github.com/rohi-mahajan6/payments-contract-tests-pact)** | Two Spring Boot services with consumer-driven contract tests that block a breaking API change before deploy. Branches with planted changes show what CI blocks and what it lets through. | Java 17, Spring Boot 3, JUnit 5, Pact JVM, RestAssured, Testcontainers Postgres, GitHub Actions | [CI run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50258293907) |
+| **[ci-flake-triage](https://github.com/rohi-mahajan6/ci-flake-triage)** | Pulls test results from my own CI runs, scores flaky tests, and sorts failures into product bug, environment, locator or data with a local LLM (qwen2.5:3b). | Python 3.12, httpx, SQLite, Ollama, GitHub Actions, GitHub Pages | [Live dashboard](https://rohi-mahajan6.github.io/ci-flake-triage/) · [CI run](https://github.com/rohi-mahajan6/ci-flake-triage/actions/runs/50285048026) |
+| **[llm-rag-eval-harness](https://github.com/rohi-mahajan6/llm-rag-eval-harness)** | RAG chatbot over a bank FAQ, with an eval suite that fails the build when answer quality drops. | Python 3.12, FastAPI, Ollama, ChromaDB, GitHub Actions, GitHub Pages | [Score page](https://rohi-mahajan6.github.io/llm-rag-eval-harness/) · [CI run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50302425570) |
 | **[saucedemo-playwright-ts](https://github.com/rohi-mahajan6/saucedemo-playwright-ts)** | E2E checkout testing across 6 user personas and 3 browsers (Chromium, Firefox, WebKit). The demo's seeded defects are tracked as expected failures, so the defect list can't go out of date unnoticed. | Playwright, TypeScript, GitHub Actions | [Live report](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) |
 | **[parabank-api-ui-java](https://github.com/rohi-mahajan6/parabank-api-ui-java)** | Banking money movements checked to the cent, with the UI and the REST API cross-checked. Read-only checks on the public site; write tests only against a Docker container, enforced in code. | Java 17, Selenium 4, REST Assured, TestNG, Allure, Docker | [Live Allure report](https://rohi-mahajan6.github.io/parabank-api-ui-java/) · [CI run](https://github.com/rohi-mahajan6/parabank-api-ui-java/actions/runs/45376749272) |
 | **[demo-sites-synthetic-monitor](https://github.com/rohi-mahajan6/demo-sites-synthetic-monitor)** | Scheduled synthetic monitoring of 3 public demo sites. Results are stored on a data branch, with alerts and an uptime dashboard. | Node.js, Playwright, GitHub Actions (cron), Chart.js | [Live dashboard](https://rohi-mahajan6.github.io/demo-sites-synthetic-monitor/) · [CI run](https://github.com/rohi-mahajan6/demo-sites-synthetic-monitor/actions/runs/45400063311) |
@@ -71,6 +74,18 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 ## What each project covers
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Grid of seven projects against UI, API, database, sockets, load, security and mobile testing" width="100%"></picture>
+
+The grid covers the seven projects above it. The contract-test, flaky-test and LLM eval projects are in More projects and below.
+
+## AI in QA
+
+The newer projects get the same check as TradeGuard: plant a defect, then confirm CI stops it.
+
+- **[llm-rag-eval-harness](https://github.com/rohi-mahajan6/llm-rag-eval-harness).** 3 planted regressions (10-word chunks, the refusal rule removed from the prompt, retrieval skipping the closest chunk), and CI failed on all 3 ([run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301022440), [run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301043625), [run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301064129)). The real model, qwen2.5:3b on Ollama, answers 31 of 31 golden questions in a local run. CI gates code changes on a deterministic offline backend that passes 26 of 31, so it needs no model download.
+- **[ci-flake-triage](https://github.com/rohi-mahajan6/ci-flake-triage).** Fetched 9 CI runs and 405 test results from my own repos. A local LLM sorted 5 failures: category right 5 of 5, and 4 of 5 reasons quote the real failure message. The fifth reason was copied from the prompt, so the code stores it as unverified.
+- **[payments-contract-tests-pact](https://github.com/rohi-mahajan6/payments-contract-tests-pact).** 2 planted breaking API changes (a renamed `amount` field, a removed status value) were blocked by CI ([run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260154664), [run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260185448)). 2 safe changes passed ([run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260210410), [run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260230409)).
+
+Across these 3 projects: 239 tests (45 + 102 + 92) and 5 of 5 planted defects caught (3 RAG regressions, 2 breaking API changes). They are counted separately from the Impact numbers, where 511 tests is TradeGuard, e-Bank and E-commerce, and 7 of 7 planted bugs is TradeGuard.
 
 ## Defects worth reading about
 
@@ -108,12 +123,12 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 <summary><b>Full list</b></summary>
 
 - **UI and mobile:** Playwright · Selenium 4 · Appium (UiAutomator2)
-- **API and contracts:** REST Assured · Playwright API testing · JSON Schema / OpenAPI (AJV)
+- **API and contracts:** REST Assured · Playwright API testing · JSON Schema / OpenAPI (AJV) · Pact JVM (consumer-driven contracts)
 - **Performance:** k6
-- **Languages:** Java · TypeScript · JavaScript
-- **Frameworks and reporting:** TestNG · Playwright Test · Allure
-- **Infrastructure and CI/CD:** Docker · GitHub Actions · GitHub Pages · Android emulator in CI
-- **AI/Automation:** Claude Code · Python (python-docx, reportlab)
+- **Languages:** Java 17 · TypeScript · JavaScript · Python 3.12
+- **Frameworks and reporting:** TestNG · Playwright Test · Allure · Spring Boot 3
+- **Infrastructure and CI/CD:** Docker · Testcontainers · GitHub Actions · GitHub Pages · Android emulator in CI
+- **AI/Automation:** Claude Code · Ollama (local LLM) · ChromaDB · Python (python-docx, reportlab)
 
 </details>
 
@@ -132,6 +147,6 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 
 ## Check the evidence
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/evidence-dark.svg"><img src="assets/evidence-light.svg" alt="10 public projects, 8 linked CI runs and 5 live reports. Open any run." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/evidence-dark.svg"><img src="assets/evidence-light.svg" alt="13 public projects, 18 linked CI runs and 7 live reports. Open any run." width="100%"></picture>
 
-**Live reports:** [SauceDemo](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) · [ParaBank](https://rohi-mahajan6.github.io/parabank-api-ui-java/) · [InvenTree](https://rohi-mahajan6.github.io/inventree-api-rbac-tests/) · [Android app](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) · [Uptime monitor](https://rohi-mahajan6.github.io/demo-sites-synthetic-monitor/)
+**Live reports:** [SauceDemo](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) · [ParaBank](https://rohi-mahajan6.github.io/parabank-api-ui-java/) · [InvenTree](https://rohi-mahajan6.github.io/inventree-api-rbac-tests/) · [Android app](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) · [Uptime monitor](https://rohi-mahajan6.github.io/demo-sites-synthetic-monitor/) · [Flaky-test dashboard](https://rohi-mahajan6.github.io/ci-flake-triage/) · [RAG eval scores](https://rohi-mahajan6.github.io/llm-rag-eval-harness/)
