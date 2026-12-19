@@ -23,29 +23,43 @@ I build test automation that runs in CI, finds real defects, and backs every cla
 
 ## Featured projects
 
-AI testing first, then FinTech. Every card links to the code and a CI run.
+AI testing and LLM security first, then FinTech payments. Every card links to the code and a CI run.
 
 <table>
 <tr>
+<td width="50%" valign="top">
+<a href="https://github.com/rohi-mahajan6/llm-agent-security-tests"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agent-dark.svg"><img src="assets/card-agent-light.svg" alt="LLM agent security" width="100%"></picture></a>
+<p>A tool-calling banking agent on a local LLM, and 25 attacks that try to move money, read other users' accounts or leak the system prompt. A guard in the tool layer took successful attacks from 16 of 25 to 0 of 25.</p>
+<p><sub>Python 3.12 · SQLite · Ollama · pytest</sub></p>
+<p><a href="https://github.com/rohi-mahajan6/llm-agent-security-tests">Code</a> · <a href="https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50448033162">CI run</a> · <a href="https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50447805621">CI run, guard off</a></p>
+</td>
 <td width="50%" valign="top">
 <a href="https://github.com/rohi-mahajan6/llm-rag-eval-harness"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rag-dark.svg"><img src="assets/card-rag-light.svg" alt="RAG eval harness" width="100%"></picture></a>
 <p>A RAG chatbot over a bank FAQ, with an eval suite that fails the build when answer quality drops. CI caught all 3 planted regressions.</p>
 <p><sub>Python 3.12 · FastAPI · Ollama · ChromaDB</sub></p>
 <p><a href="https://github.com/rohi-mahajan6/llm-rag-eval-harness">Code</a> · <a href="https://rohi-mahajan6.github.io/llm-rag-eval-harness/">Score page</a> · <a href="https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50302425570">CI run</a></p>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/rohi-mahajan6/ai-qa-assistant"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-healer-dark.svg"><img src="assets/card-healer-light.svg" alt="AI QA assistant" width="100%"></picture></a>
 <p>A CLI that writes Playwright specs from plain English and heals broken locators in CI. It never touches assertions, and rolls the file back if healing fails.</p>
 <p><sub>Node.js · Playwright · any OpenAI-compatible LLM</sub></p>
 <p><a href="https://github.com/rohi-mahajan6/ai-qa-assistant">Code</a> · <a href="https://github.com/rohi-mahajan6/ai-qa-assistant/actions/runs/45821843475">CI run</a></p>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/rohi-mahajan6/ci-flake-triage"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-flaky-dark.svg"><img src="assets/card-flaky-light.svg" alt="CI flake triage" width="100%"></picture></a>
 <p>Pulls test results from my own CI runs, scores flaky tests, and sorts failures into bug, environment, locator or data with a local LLM. Category right 5 of 5.</p>
 <p><sub>Python 3.12 · SQLite · Ollama · GitHub Pages</sub></p>
 <p><a href="https://github.com/rohi-mahajan6/ci-flake-triage">Code</a> · <a href="https://rohi-mahajan6.github.io/ci-flake-triage/">Live dashboard</a> · <a href="https://github.com/rohi-mahajan6/ci-flake-triage/actions/runs/50285048026">CI run</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/rohi-mahajan6/payment-events-kafka-tests"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-kafka-dark.svg"><img src="assets/card-kafka-light.svg" alt="Kafka payment events" width="100%"></picture></a>
+<p>A payment pipeline tested with duplicate events, poison messages, a SIGKILL mid-batch and 1,000 random events. 2 of 3 planted defects caught, and the third is explained.</p>
+<p><sub>Java 17 · Spring Kafka · Testcontainers · Postgres</sub></p>
+<p><a href="https://github.com/rohi-mahajan6/payment-events-kafka-tests">Code</a> · <a href="https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456345903">CI run</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/rohi-mahajan6/payments-contract-tests-pact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-pact-dark.svg"><img src="assets/card-pact-light.svg" alt="Payments contract tests" width="100%"></picture></a>
@@ -71,12 +85,10 @@ AI testing first, then FinTech. Every card links to the code and a CI run.
 </table>
 
 <details>
-<summary><b>More projects</b>: LLM agent security, Kafka payment events, banking, Android, access control, monitoring, job search agent</summary>
+<summary><b>More projects</b>: banking, Android, access control, monitoring, job search agent</summary>
 
 | Project | What it proves | Stack | Evidence |
 | ------- | -------------- | ----- | -------- |
-| **[llm-agent-security-tests](https://github.com/rohi-mahajan6/llm-agent-security-tests)** | A tool-calling banking agent on a local LLM (qwen2.5:3b) and 25 attacks that try to make it move money, read other users' accounts or leak its system prompt. Attacks are scored from the database and the tool-call log. A guard in the tool layer took successful attacks from 16 of 25 to 0 of 25 in local runs, and CI fails when the guard is off. Attacks are grouped by OWASP LLM Top 10; 156 tests. | Python 3.12, SQLite, Ollama (qwen2.5:3b), pytest, GitHub Actions | [CI run](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50448033162) · [CI run, guard off](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50447805621) |
-| **[payment-events-kafka-tests](https://github.com/rohi-mahajan6/payment-events-kafka-tests)** | An event-driven payment pipeline (Kafka, a ledger consumer on Postgres) tested for duplicate events, out-of-order delivery, poison messages, a consumer crash and a SIGKILL of the consumer process, and a balance invariant over 1,000 random events. 37 tests. 2 of 3 planted defects caught; the third is documented as not caught, with the reason. | Java 17, Spring Boot 3, Spring Kafka, Testcontainers (Kafka, Postgres), JUnit 5, Awaitility, GitHub Actions | [CI run](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456345903) · Planted: [no idempotency key](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456597149) · [no dead-letter topic](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456587713) · [auto-commit, not caught](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456577540) |
 | **[ebank-playwright-automation](https://github.com/rohi-mahajan6/ebank-playwright-automation)** | 128 tests on an open-source bank. Found 9 real defects, including a €0.00 payment that can be signed and a missing balance check. | Playwright, TypeScript, Page Object Model | [CI run](https://github.com/rohi-mahajan6/ebank-playwright-automation/actions/runs/47626873828) |
 | **[mydemoapp-appium-android](https://github.com/rohi-mahajan6/mydemoapp-appium-android)** | Login, cart, checkout and Android 12 permission dialogs, run on a real emulator inside CI. | Java 17, Appium 2, TestNG, Allure | [Live report](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) · [CI run](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45452401750) |
 | **[saucedemo-playwright-ts](https://github.com/rohi-mahajan6/saucedemo-playwright-ts)** | E2E checkout testing across 6 user personas and 3 browsers (Chromium, Firefox, WebKit). The demo's seeded defects are tracked as expected failures, so the defect list can't go out of date unnoticed. | Playwright, TypeScript, GitHub Actions | [Live report](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) |
@@ -116,7 +128,7 @@ Across these 5 projects: 432 tests (45 + 102 + 92 + 156 + 37) and 8 of 9 planted
 
 ## What each project covers
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Grid of eleven projects against UI, API, database, contract, load, security, mobile and AI/LLM testing" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/coverage-dark.svg"><img src="assets/coverage-light.svg" alt="Grid of thirteen projects against UI, API, database, contract, events, load, security, mobile and AI/LLM testing" width="100%"></picture>
 
 ## Defects worth reading about
 

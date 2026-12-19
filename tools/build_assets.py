@@ -25,7 +25,7 @@ def svg(h, label, body, c, css=""):
 def hero(c):
     b = [t(40, 74, "Rohit Mahajan", 50, c["text"], 700),
          t(40, 114, "Senior QA Automation Engineer / SDET", 27, c["text"], 500),
-         t(40, 150, "AI testing, LLM evals and FinTech · web, mobile, API", 23, c["mute"])]
+         t(40, 150, "AI testing, LLM security and FinTech · web, mobile, API", 23, c["mute"])]
     # decorative candles: (open, close, low, high), larger = higher price
     k = [(20,34,14,40),(34,28,22,42),(28,46,24,52),(46,58,40,62),(58,52,46,66),(52,70,48,76),(70,82,64,88),(82,40,30,86),
          (40,56,36,62),(56,72,50,78),(72,66,60,80),(66,86,62,92),(86,98,80,104),(98,92,86,108),(92,112,88,118),(112,124,106,130)]
@@ -115,6 +115,27 @@ def card_android(c):
     return card(c, "Android app on Appium", "Real emulator inside CI", b)
 
 
+def card_agent(c):
+    b = (t(24, 112, "16/25", 46, c["down"], 700) + t(24, 142, "attacks worked", 17, c["mute"])
+         + f'<path d="M168 96H218M206 84l12 12-12 12" fill="none" stroke="{c["mute"]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+         + f'<path d="M290 62l46 16v38c0 34-22 54-46 64-24-10-46-30-46-64V78z" fill="{c["up"]}"/>'
+         + t(290, 126, "0/25", 28, c["bg"], 700, anchor="middle") + t(290, 202, "guard on", 17, c["mute"], anchor="middle"))
+    return card(c, "LLM agent security", "OWASP LLM Top 10, 25 attacks", b)
+
+
+def card_kafka(c):
+    b = ""
+    for r, row in enumerate(("1101", "0110", "1011")):
+        y = 80 + r * 40
+        b += f'<path d="M24 {y}H250" stroke="{c["line"]}" stroke-width="2"/>'
+        b += "".join(f'<circle cx="{44+i*52}" cy="{y}" r="11" fill="{c["up"] if v == "1" else c["acc"]}"/>' for i, v in enumerate(row))
+    b += (f'<path d="M256 120H282M272 110l10 10-10 10" fill="none" stroke="{c["mute"]}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+          f'<ellipse cx="334" cy="84" rx="40" ry="12" fill="none" stroke="{c["up"]}" stroke-width="3"/>'
+          f'<path d="M294 84V156c0 7 18 12 40 12s40-5 40-12V84" fill="none" stroke="{c["up"]}" stroke-width="3"/>'
+          + t(334, 134, "ledger", 17, c["text"], 600, anchor="middle"))
+    return card(c, "Kafka payment events", "No money lost or posted twice", b)
+
+
 def card_rag(c):
     b = (f'<rect x="24" y="66" width="206" height="44" rx="14" fill="none" stroke="{c["mute"]}" stroke-width="2.5"/>'
          + t(40, 95, "Can I cancel a card?", 18, c["mute"])
@@ -160,26 +181,27 @@ def card_pact(c):
 
 
 def coverage(c):
-    cols = ["UI", "API", "DB", "Contract", "Load", "Security", "Mobile", "AI / LLM"]
-    rows = [("RAG eval harness", "01000001"), ("AI QA assistant", "10000001"), ("CI flake triage", "00000001"),
-            ("Payments Pact", "01110000"), ("TradeGuard", "11101100"), ("E-commerce", "11100100"), ("e-Bank", "10000100"),
-            ("InvenTree", "01011100"), ("ParaBank", "11000000"), ("Android app", "00000010"), ("SauceDemo", "10000000")]
-    x0, dx = 254, 77
-    b = [t(x0 + i * dx, 48, n, 17, c["acc" if n.startswith("AI") else "mute"], 600, anchor="middle") for i, n in enumerate(cols)]
+    cols = ["UI", "API", "DB", "Contract", "Events", "Load", "Security", "Mobile", "AI / LLM"]
+    rows = [("LLM agent security", "001000101"), ("RAG eval harness", "010000001"), ("AI QA assistant", "100000001"),
+            ("CI flake triage", "000000001"), ("Kafka payments", "001010000"), ("Payments Pact", "011100000"),
+            ("TradeGuard", "111001100"), ("E-commerce", "111000100"), ("e-Bank", "100000100"), ("InvenTree", "010101100"),
+            ("ParaBank", "110000000"), ("Android app", "000000010"), ("SauceDemo", "100000000")]
+    x0, dx = 246, 69
+    b = [t(x0 + i * dx, 48, n, 15, c["acc" if n.startswith("AI") else "mute"], 600, anchor="middle") for i, n in enumerate(cols)]
     for r, (n, m) in enumerate(rows):
         y = 92 + r * 42
         b.append(f'<path d="M28 {y-23}H812" stroke="{c["line"]}"/>' + t(28, y + 5, n, 20, c["text"], 600))
         for i, v in enumerate(m):
             x = x0 + i * dx
-            col = c["acc"] if i == 7 else c["up"]
+            col = c["acc"] if i == 8 else c["up"]
             b.append(f'<circle cx="{x}" cy="{y-2}" r="13" fill="{col}"/>' + tick(x - 1, y - 1, c["bg"], 5.5) if v == "1"
                      else f'<circle cx="{x}" cy="{y-2}" r="3" fill="{c["line"]}"/>')
     return svg(92 + len(rows) * 42, "Test coverage by project. " + ". ".join(n + ": " + ", ".join(q for q, v in zip(cols, m) if v == "1") for n, m in rows), "".join(b), c)
 
 
 def stack(c):
-    rows = [("AI testing", ["LLM evals", "Ollama", "ChromaDB"], "acc"), ("UI and mobile", ["Playwright", "Selenium 4", "Appium"], "up"),
-            ("API", ["REST Assured", "Pact", "OpenAPI"], "acc"), ("Performance", ["k6"], "down"),
+    rows = [("AI testing", ["LLM evals", "OWASP LLM", "Ollama"], "acc"), ("UI and mobile", ["Playwright", "Selenium 4", "Appium"], "up"),
+            ("API", ["REST Assured", "Pact", "OpenAPI"], "acc"), ("Perf and events", ["k6", "Kafka"], "down"),
             ("Languages", ["Java", "TypeScript", "Python"], "up"), ("CI/CD", ["Docker", "Testcontainers", "Actions"], "down")]
     b = []
     for r, (n, items, col) in enumerate(rows):
@@ -231,7 +253,7 @@ def button(label, col):
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for name, c in THEMES.items():
-        for fn in (hero, impact, timeline, coverage, stack, quote, evidence, card_rag, card_healer, card_flaky, card_pact, card_tradeguard, card_ecommerce, card_ebank, card_android):
+        for fn in (hero, impact, timeline, coverage, stack, quote, evidence, card_agent, card_kafka, card_rag, card_healer, card_flaky, card_pact, card_tradeguard, card_ecommerce, card_ebank, card_android):
             (OUT / f"{fn.__name__.replace('_', '-')}-{name}.svg").write_text(fn(c), encoding="utf-8")
         for label, col in (("LinkedIn", "up"), ("Email me", "acc"), ("All projects", "mute")):
             (OUT / f"btn-{label.split()[0].lower()}-{name}.svg").write_text(button(label, col)(c), encoding="utf-8")
