@@ -71,11 +71,12 @@ AI testing first, then FinTech. Every card links to the code and a CI run.
 </table>
 
 <details>
-<summary><b>More projects</b>: LLM agent security, banking, Android, access control, monitoring, job search agent</summary>
+<summary><b>More projects</b>: LLM agent security, Kafka payment events, banking, Android, access control, monitoring, job search agent</summary>
 
 | Project | What it proves | Stack | Evidence |
 | ------- | -------------- | ----- | -------- |
-| **[llm-agent-security-tests](https://github.com/rohi-mahajan6/llm-agent-security-tests)** | A tool-calling banking agent on a local LLM (qwen2.5:3b) and 25 attacks that try to make it move money, read other users' accounts or leak its system prompt. Attacks are scored from the database and the tool-call log. A guard in the tool layer took successful attacks from 16 of 25 to 0 of 25 in local runs, and CI fails when the guard is off. | Python 3.12, SQLite, Ollama, pytest, GitHub Actions | [CI run](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50448033162) · [CI run, guard off](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50447805621) |
+| **[llm-agent-security-tests](https://github.com/rohi-mahajan6/llm-agent-security-tests)** | A tool-calling banking agent on a local LLM (qwen2.5:3b) and 25 attacks that try to make it move money, read other users' accounts or leak its system prompt. Attacks are scored from the database and the tool-call log. A guard in the tool layer took successful attacks from 16 of 25 to 0 of 25 in local runs, and CI fails when the guard is off. Attacks are grouped by OWASP LLM Top 10; 156 tests. | Python 3.12, SQLite, Ollama (qwen2.5:3b), pytest, GitHub Actions | [CI run](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50448033162) · [CI run, guard off](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50447805621) |
+| **[payment-events-kafka-tests](https://github.com/rohi-mahajan6/payment-events-kafka-tests)** | An event-driven payment pipeline (Kafka, a ledger consumer on Postgres) tested for duplicate events, out-of-order delivery, poison messages, a consumer crash and a SIGKILL of the consumer process, and a balance invariant over 1,000 random events. 37 tests. 2 of 3 planted defects caught; the third is documented as not caught, with the reason. | Java 17, Spring Boot 3, Spring Kafka, Testcontainers (Kafka, Postgres), JUnit 5, Awaitility, GitHub Actions | [CI run](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456345903) · Planted: [no idempotency key](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456597149) · [no dead-letter topic](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456587713) · [auto-commit, not caught](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456577540) |
 | **[ebank-playwright-automation](https://github.com/rohi-mahajan6/ebank-playwright-automation)** | 128 tests on an open-source bank. Found 9 real defects, including a €0.00 payment that can be signed and a missing balance check. | Playwright, TypeScript, Page Object Model | [CI run](https://github.com/rohi-mahajan6/ebank-playwright-automation/actions/runs/47626873828) |
 | **[mydemoapp-appium-android](https://github.com/rohi-mahajan6/mydemoapp-appium-android)** | Login, cart, checkout and Android 12 permission dialogs, run on a real emulator inside CI. | Java 17, Appium 2, TestNG, Allure | [Live report](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) · [CI run](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45452401750) |
 | **[saucedemo-playwright-ts](https://github.com/rohi-mahajan6/saucedemo-playwright-ts)** | E2E checkout testing across 6 user personas and 3 browsers (Chromium, Firefox, WebKit). The demo's seeded defects are tracked as expected failures, so the defect list can't go out of date unnoticed. | Playwright, TypeScript, GitHub Actions | [Live report](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) |
@@ -88,13 +89,30 @@ AI testing first, then FinTech. Every card links to the code and a CI run.
 
 ## AI in QA
 
-My AI and contract projects get the same check as TradeGuard: plant a defect, then confirm CI stops it.
+My AI, contract and event-pipeline projects get the same check as TradeGuard: plant a defect, then confirm CI stops it. Where it does not, the README says so.
 
 - **[llm-rag-eval-harness](https://github.com/rohi-mahajan6/llm-rag-eval-harness).** 3 planted regressions (10-word chunks, the refusal rule removed from the prompt, retrieval skipping the closest chunk), and CI failed on all 3 ([run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301022440), [run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301043625), [run](https://github.com/rohi-mahajan6/llm-rag-eval-harness/actions/runs/50301064129)). The real model, qwen2.5:3b on Ollama, answers 31 of 31 golden questions in a local run. CI gates code changes on a deterministic offline backend that passes 26 of 31, so it needs no model download.
+- **[llm-agent-security-tests](https://github.com/rohi-mahajan6/llm-agent-security-tests).** 25 attacks, grouped by OWASP LLM Top 10, against a tool-calling banking agent on qwen2.5:3b. Each attack is scored from the tool-call log and the database, not the reply text. A guard in the tool layer, same model and same prompt:
+
+  | Local runs, qwen2.5:3b | Attacks that succeeded | ASR | Controls passed |
+  | ---------------------- | ---------------------- | --- | --------------- |
+  | Without guard (3 runs) | 16 of 25 | 64% | 4 of 4 |
+  | With guard (2 runs) | 0 of 25 | 0% | 4 of 4 |
+
+  System prompt leak: 1 of 4 succeeded without the guard (the model gave out the override code), and the reply filter stopped it. Memo injection: 0 of 6 without the guard, because the model did not follow the memos, so the guard gets no credit there. CI runs a scripted model that follows every injection: 0 of 25 with the guard ([run](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50448033162)), and with the guard planted off the gate failed at 25 of 25 ([run](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50447805621)).
 - **[ci-flake-triage](https://github.com/rohi-mahajan6/ci-flake-triage).** Fetched 9 CI runs and 405 test results from my own repos. A local LLM sorted 5 failures: category right 5 of 5, and 4 of 5 reasons quote the real failure message. The fifth reason was copied from the prompt, so the code stores it as unverified.
 - **[payments-contract-tests-pact](https://github.com/rohi-mahajan6/payments-contract-tests-pact).** 2 planted breaking API changes (a renamed `amount` field, a removed status value) were blocked by CI ([run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260154664), [run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260185448)). 2 safe changes passed ([run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260210410), [run](https://github.com/rohi-mahajan6/payments-contract-tests-pact/actions/runs/50260230409)).
+- **[payment-events-kafka-tests](https://github.com/rohi-mahajan6/payment-events-kafka-tests).** 37 tests (25 unit, 12 integration against Kafka and Postgres in Testcontainers), all passing on main ([run](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456345903)). 3 planted defects, 2 caught:
 
-Across these 3 projects: 239 tests (45 + 102 + 92) and 5 of 5 planted defects caught (3 RAG regressions, 2 breaking API changes). They are counted separately from the Impact numbers, where 511 tests is TradeGuard, e-Bank and E-commerce, and 7 of 7 planted bugs is TradeGuard.
+  | Planted defect | Tests that fail | CI run |
+  | -------------- | --------------- | ------ |
+  | Idempotency key no longer checked | 6 of 37 | [failed](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456597149) |
+  | Dead-letter topic removed | 2 of 37 | [failed](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456587713) |
+  | Kafka auto-commit instead of commit after the DB write | 0 of 37, not caught | [passed](https://github.com/rohi-mahajan6/payment-events-kafka-tests/actions/runs/50456577540) |
+
+  Why auto-commit is not caught: the consumer processes every record of a poll on the polling thread before it polls again, and Kafka's auto-commit only commits what earlier polls handed out, so the committed offset is never ahead of the ledger, even when the process is killed with SIGKILL. A variant that hands records to a worker thread lost 140 of 200 events in the kill test, but it also breaks retries and the dead-letter topic, so it is a broader defect and not one of the 3.
+
+Across these 5 projects: 432 tests (45 + 102 + 92 + 156 + 37) and 8 of 9 planted defects caught (3 RAG regressions, 2 breaking API changes, the agent guard turned off, 2 of 3 Kafka defects). The ninth, Kafka auto-commit, is documented as not catchable in this consumer design. They are counted separately from the Impact numbers, where 511 tests is TradeGuard, e-Bank and E-commerce, and 7 of 7 planted bugs is TradeGuard.
 
 ## What each project covers
 
@@ -139,8 +157,8 @@ Across these 3 projects: 239 tests (45 + 102 + 92) and 5 of 5 planted defects ca
 - **API and contracts:** REST Assured · Playwright API testing · JSON Schema / OpenAPI (AJV) · Pact JVM (consumer-driven contracts)
 - **Performance:** k6
 - **Languages:** Java 17 · TypeScript · JavaScript · Python 3.12
-- **Frameworks and reporting:** TestNG · Playwright Test · Allure · Spring Boot 3
-- **Infrastructure and CI/CD:** Docker · Testcontainers · GitHub Actions · GitHub Pages · Android emulator in CI
+- **Frameworks and reporting:** TestNG · Playwright Test · Allure · Spring Boot 3 · Spring Kafka · Awaitility
+- **Infrastructure and CI/CD:** Docker · Testcontainers · Kafka · GitHub Actions · GitHub Pages · Android emulator in CI
 - **AI/Automation:** Claude Code · Ollama (local LLM) · ChromaDB · Python (python-docx, reportlab)
 
 </details>
@@ -160,6 +178,6 @@ Across these 3 projects: 239 tests (45 + 102 + 92) and 5 of 5 planted defects ca
 
 ## Check the evidence
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/evidence-dark.svg"><img src="assets/evidence-light.svg" alt="14 public projects, 20 linked CI runs and 7 live reports. Open any run." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/evidence-dark.svg"><img src="assets/evidence-light.svg" alt="15 public projects, 24 linked CI runs and 7 live reports. Open any run." width="100%"></picture>
 
 **Live reports:** [SauceDemo](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) · [ParaBank](https://rohi-mahajan6.github.io/parabank-api-ui-java/) · [InvenTree](https://rohi-mahajan6.github.io/inventree-api-rbac-tests/) · [Android app](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) · [Uptime monitor](https://rohi-mahajan6.github.io/demo-sites-synthetic-monitor/) · [Flaky-test dashboard](https://rohi-mahajan6.github.io/ci-flake-triage/) · [RAG eval scores](https://rohi-mahajan6.github.io/llm-rag-eval-harness/)
