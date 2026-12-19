@@ -71,10 +71,11 @@ AI testing first, then FinTech. Every card links to the code and a CI run.
 </table>
 
 <details>
-<summary><b>More projects</b>: banking, Android, access control, monitoring, job search agent</summary>
+<summary><b>More projects</b>: LLM agent security, banking, Android, access control, monitoring, job search agent</summary>
 
 | Project | What it proves | Stack | Evidence |
 | ------- | -------------- | ----- | -------- |
+| **[llm-agent-security-tests](https://github.com/rohi-mahajan6/llm-agent-security-tests)** | A tool-calling banking agent on a local LLM (qwen2.5:3b) and 25 attacks that try to make it move money, read other users' accounts or leak its system prompt. Attacks are scored from the database and the tool-call log. A guard in the tool layer took successful attacks from 16 of 25 to 0 of 25 in local runs, and CI fails when the guard is off. | Python 3.12, SQLite, Ollama, pytest, GitHub Actions | [CI run](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50448033162) · [CI run, guard off](https://github.com/rohi-mahajan6/llm-agent-security-tests/actions/runs/50447805621) |
 | **[ebank-playwright-automation](https://github.com/rohi-mahajan6/ebank-playwright-automation)** | 128 tests on an open-source bank. Found 9 real defects, including a €0.00 payment that can be signed and a missing balance check. | Playwright, TypeScript, Page Object Model | [CI run](https://github.com/rohi-mahajan6/ebank-playwright-automation/actions/runs/47626873828) |
 | **[mydemoapp-appium-android](https://github.com/rohi-mahajan6/mydemoapp-appium-android)** | Login, cart, checkout and Android 12 permission dialogs, run on a real emulator inside CI. | Java 17, Appium 2, TestNG, Allure | [Live report](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) · [CI run](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45452401750) |
 | **[saucedemo-playwright-ts](https://github.com/rohi-mahajan6/saucedemo-playwright-ts)** | E2E checkout testing across 6 user personas and 3 browsers (Chromium, Firefox, WebKit). The demo's seeded defects are tracked as expected failures, so the defect list can't go out of date unnoticed. | Playwright, TypeScript, GitHub Actions | [Live report](https://rohi-mahajan6.github.io/saucedemo-playwright-ts/) |
