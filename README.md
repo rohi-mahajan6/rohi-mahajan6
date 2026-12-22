@@ -186,7 +186,11 @@ Across these 5 projects: 432 tests (45 + 102 + 92 + 156 + 37) and 8 of 9 planted
 
 | Project | Contribution | Status |
 | ------- | ------------ | ------ |
+| [mohitsoni48/TurboLLM](https://github.com/mohitsoni48/TurboLLM) | Added the first Playwright e2e tests for the Chat and Models screens, including checks on the live SSE stream, and an e2e typecheck in `scripts/check.mjs`. | [PR #431](https://github.com/mohitsoni48/TurboLLM/pull/431) (approved) |
+| [mohitsoni48/TurboLLM](https://github.com/mohitsoni48/TurboLLM) | Reported a "Generating..." race in new chats, reproduced with mocked responses (not yet confirmed with a real model). | [Issue #432](https://github.com/mohitsoni48/TurboLLM/issues/432) (open) |
 | [Abhijayshah/English-Tutor-AI](https://github.com/Abhijayshah/English-Tutor-AI) | Fixed the AI tutor not replying: replaced the retired `gpt-3.5-turbo` default with a configurable `AI_MODEL` setting, and added handling for empty model replies and clearer rate-limit logs. | [PR #1](https://github.com/Abhijayshah/English-Tutor-AI/pull/1) (open) |
+
+Member of the TurboLLM Contributor Programme (volunteer).
 
 ## Check the evidence
 
