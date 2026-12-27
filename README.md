@@ -184,20 +184,21 @@ Across these 5 projects: 432 tests (45 + 102 + 92 + 156 + 37) and 8 of 9 planted
 
 ## Open source
 
-TurboLLM: 1 merged PR, 3 open PRs, 7 bug reports.
+**[mohitsoni48/TurboLLM](https://github.com/mohitsoni48/TurboLLM)**, volunteer test contributor: 6 merged PRs, 7 bug reports (2 fixed).
 
-| Project | Contribution | Status |
-| ------- | ------------ | ------ |
-| [mohitsoni48/TurboLLM](https://github.com/mohitsoni48/TurboLLM) | Added the first Playwright e2e tests for the Chat and Models screens, including checks on the live SSE stream, and an e2e typecheck in `scripts/check.mjs`. | [PR #431](https://github.com/mohitsoni48/TurboLLM/pull/431) (merged) |
-| [mohitsoni48/TurboLLM](https://github.com/mohitsoni48/TurboLLM) | Added an e2e test for a successful model load in the Models library: after Load, the row ends with Eject. | [PR #449](https://github.com/mohitsoni48/TurboLLM/pull/449) (open) |
-| [mohitsoni48/TurboLLM](https://github.com/mohitsoni48/TurboLLM) | Added API key tests on the public `/v1` routes: missing, wrong, created and revoked keys, from the LAN and on the same machine. | [PR #455](https://github.com/mohitsoni48/TurboLLM/pull/455) (open) |
-| [mohitsoni48/TurboLLM](https://github.com/mohitsoni48/TurboLLM) | Added tests for a whole Claude Code tool turn on `/v1/messages`: tool call, tool result and final answer, streamed and not streamed. | [PR #458](https://github.com/mohitsoni48/TurboLLM/pull/458) (open) |
-| [Abhijayshah/English-Tutor-AI](https://github.com/Abhijayshah/English-Tutor-AI) | Fixed the AI tutor not replying: replaced the retired `gpt-3.5-turbo` default with a configurable `AI_MODEL` setting, and added handling for empty model replies and clearer rate-limit logs. | [PR #1](https://github.com/Abhijayshah/English-Tutor-AI/pull/1) (open) |
+Merged PRs:
 
-**Bugs reported in TurboLLM** (all open):
+- [#431](https://github.com/mohitsoni48/TurboLLM/pull/431): First Playwright e2e tests for Chat and Models
+- [#449](https://github.com/mohitsoni48/TurboLLM/pull/449): E2e test for a successful model load
+- [#455](https://github.com/mohitsoni48/TurboLLM/pull/455): API key tests on the public `/v1` routes
+- [#458](https://github.com/mohitsoni48/TurboLLM/pull/458): Claude Code tool-turn tests on `/v1/messages`
+- [#459](https://github.com/mohitsoni48/TurboLLM/pull/459): OpenAI tool-turn tests on `/v1/chat/completions`
+- [#460](https://github.com/mohitsoni48/TurboLLM/pull/460): Tests for which model answers a `/v1` request
 
-- [#432](https://github.com/mohitsoni48/TurboLLM/issues/432): New chat can stay on "Generating..." after the reply is done (reproduced with mocked responses only)
-- [#448](https://github.com/mohitsoni48/TurboLLM/issues/448): Model row can stay on "Load" after switching models while the events stream is down
+Bug reports:
+
+- [#432](https://github.com/mohitsoni48/TurboLLM/issues/432): New chat can stay on "Generating..." after the reply is done (reproduced with mocked responses only) - fixed in [#462](https://github.com/mohitsoni48/TurboLLM/pull/462), issue open until the next release
+- [#448](https://github.com/mohitsoni48/TurboLLM/issues/448): Model row can stay on "Load" after switching models while the events stream is down - fixed in [#463](https://github.com/mohitsoni48/TurboLLM/pull/463), issue open until the next release
 - [#452](https://github.com/mohitsoni48/TurboLLM/issues/452): `/v1/chat/completions` answers a `claude-` model id with whichever model is loaded
 - [#453](https://github.com/mohitsoni48/TurboLLM/issues/453): Some invalid `/v1` request bodies get a 500 instead of a 400
 - [#454](https://github.com/mohitsoni48/TurboLLM/issues/454): `/v1/messages/count_tokens` leaves out tools and the chat template, so it counts too few tokens
@@ -205,6 +206,8 @@ TurboLLM: 1 merged PR, 3 open PRs, 7 bug reports.
 - [#457](https://github.com/mohitsoni48/TurboLLM/issues/457): Older NVIDIA GPUs get a CUDA 13 build that cannot run on them, and every load crashes
 
 Member of the TurboLLM Contributor Programme (volunteer).
+
+**[Abhijayshah/English-Tutor-AI](https://github.com/Abhijayshah/English-Tutor-AI)**: [PR #1](https://github.com/Abhijayshah/English-Tutor-AI/pull/1) (open). Fixed the AI tutor not replying: replaced the retired `gpt-3.5-turbo` default with a configurable `AI_MODEL` setting, and added handling for empty model replies and clearer rate-limit logs.
 
 ## Check the evidence
 
